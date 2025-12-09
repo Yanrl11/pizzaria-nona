@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizzaria da Nona</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Ícones -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="container header-content">
+      <div class="logo-area">
+        <img src="img/logo.png" alt="Logo Pizzaria da Nona" class="logo-img" />
+        <h1>Pizzaria da Nona</h1>
+      </div>
+
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#cardapio">Cardápio</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <a href="#cardapio" class="btn">Fazer Pedido</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h2>O sabor da tradição italiana</h2>
+      <p>Da cozinha da nonna direto para sua casa.</p>
+      <a href="#cardapio" class="btn-amarelo">Ver Cardápio</a>
+    </div>
+  </section>
+
+  <!-- SOBRE A PIZZARIA -->
+  <section id="sobre" class="sobre">
+    <div class="container sobre-grid">
+      <div class="texto">
+        <h2>Sobre a Pizzaria</h2>
+        <p>
+          A pizzaria da Nonna é uma pizzaria tradicional, inspirada nas receitas de família trazidas
+          da Itália para o coração da cidade. Desde os primeiros fornos a lenha, a casa mantém o
+          cuidado em cada massa aberta à mão, molho preparado lentamente e ingredientes sempre frescos.
+        </p>
+        <p>
+          O ambiente é acolhedor, com clima de casa da vó: mesas simples, cheirinho de pizza saindo
+          do forno e atendimento próximo, chamando o cliente pelo nome. A proposta da Pizzaria da Nonna
+          é oferecer uma experiência completa, unindo sabor, atendimento humanizado e entrega rápida,
+          tanto no salão quanto no delivery.
+        </p>
+        <p>
+          Seja para um jantar em família, um encontro com amigos ou um pedido feito aqui pelo site,
+          cada pizza é preparada com carinho para que você se sinta em casa, como se estivesse na
+          cozinha da nonna.
+        </p>
+      </div>
+
+      <div class="imagem">
+        <img src="img/cozinha.jpeg" alt="Cozinha da Pizzaria da Nona" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO -->
+  <section id="cardapio" class="cardapio">
+    <div class="container">
+      <h2>Nosso Cardápio</h2>
+
+      <div class="cardapio-grid">
+        <!-- Margherita -->
+        <article class="pizza-card animar">
+          <img src="img/pizza-margherita.jpg" alt="Pizza Margherita" />
+          <div class="pizza-info">
+            <h3>Margherita</h3>
+            <p>Molho de tomate, mussarela, manjericão fresco e azeite de oliva.</p>
+            <span class="preco">R$ 40,00</span>
+            <button class="btn-pedir" onclick="configurarPizza('Margherita', 40)">Pedir 🍕</button>
+          </div>
+        </article>
+
+        <!-- Pepperoni -->
+        <article class="pizza-card animar">
+          <img src="img/pizza-pepperoni.jpg" alt="Pizza Pepperoni" />
+          <div class="pizza-info">
+            <h3>Pepperoni</h3>
+            <p>Molho de tomate, mussarela e generosas fatias de pepperoni.</p>
+            <span class="preco">R$ 45,00</span>
+            <button class="btn-pedir" onclick="configurarPizza('Pepperoni', 45)">Pedir 🍕</button>
+          </div>
+        </article>
+
+        <!-- Frango com Catupiry -->
+        <article class="pizza-card animar">
+          <img src="img/pizza-frango-catupiry.jpg" alt="Pizza Frango com Catupiry" />
+          <div class="pizza-info">
+            <h3>Frango com Catupiry</h3>
+            <p>Frango desfiado, catupiry cremoso e temperos especiais.</p>
+            <span class="preco">R$ 42,00</span>
+            <button class="btn-pedir" onclick="configurarPizza('Frango com Catupiry', 42)">Pedir 🍕</button>
+          </div>
+        </article>
+
+        <!-- Calabresa -->
+        <article class="pizza-card animar">
+          <img src="img/pizza-calabresa.jpg" alt="Pizza Calabresa" />
+          <div class="pizza-info">
+            <h3>Calabresa</h3>
+            <p>Calabresa fatiada, cebola roxa, azeitonas e mussarela derretida.</p>
+            <span class="preco">R$ 43,00</span>
+            <button class="btn-pedir" onclick="configurarPizza('Calabresa', 43)">Pedir 🍕</button>
+          </div>
+        </article>
+
+        <!-- Vegetariana -->
+        <article class="pizza-card animar">
+          <img src="img/pizza-vegetariana.jpg" alt="Pizza Vegetariana" />
+          <div class="pizza-info">
+            <h3>Vegetariana da Nonna</h3>
+            <p>Legumes selecionados, queijos especiais e muito sabor.</p>
+            <span class="preco">R$ 44,00</span>
+            <button class="btn-pedir" onclick="configurarPizza('Vegetariana da Nonna', 44)">Pedir 🍕</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="depoimentos">
+    <div class="container">
+      <h2>O que dizem nossos clientes</h2>
+      <div class="depoimentos-grid">
+        <article class="depoimento-card animar">
+          <p>“A melhor pizza que já comi, entrega rápida e muito saborosa!”</p>
+          <span>— Ana Silva</span>
+        </article>
+        <article class="depoimento-card animar">
+          <p>“Atendimento impecável e clima de família, me senti em casa.”</p>
+          <span>— Pedro Costa</span>
+        </article>
+        <article class="depoimento-card animar">
+          <p>“A vegetariana da Nonna é simplesmente perfeita, recomendo demais!”</p>
+          <span>— Maria Oliveira</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA DE FOTOS + AVALIAÇÕES -->
+  <section class="galeria">
+    <div class="container">
+      <h2>Galeria de Clientes</h2>
+      <div class="galeria-grid">
+        <article class="galeria-card">
+          <img src="img/pizza-margherita.jpg" alt="Pizza recebida pelo cliente" />
+          <p>"Chegou quentinha e muito saborosa!"</p>
+          <div class="estrelas">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <span class="nota">Avaliação: 5,0</span>
+        </article>
+
+        <article class="galeria-card">
+          <img src="img/pizza-pepperoni.jpg" alt="Pizza recebida pelo cliente" />
+          <p>"Muito recheio e massa no ponto certo."</p>
+          <div class="estrelas">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star-half-stroke"></i>
+          </div>
+          <span class="nota">Avaliação: 4,5</span>
+        </article>
+
+        <article class="galeria-card">
+          <img src="img/pizza-frango-catupiry.jpg" alt="Pizza recebida pelo cliente" />
+          <p>"Catupiry de verdade, não é imitação!"</p>
+          <div class="estrelas">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+          </div>
+          <span class="nota">Avaliação: 3,0</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<!-- AVALIAÇÃO DO CLIENTE -->
+<section class="avaliacao">
+  <div class="container">
+    <h2>Avalie sua experiência</h2>
+
+    <div class="avaliacao-box">
+      <p>Clique nas estrelas para avaliar (0 a 5):</p>
+
+      <div class="estrelas-interativas" id="estrelas">
+        <span data-valor="0.5">☆</span>
+        <span data-valor="1">☆</span>
+        <span data-valor="1.5">☆</span>
+        <span data-valor="2">☆</span>
+        <span data-valor="2.5">☆</span>
+        <span data-valor="3">☆</span>
+        <span data-valor="3.5">☆</span>
+        <span data-valor="4">☆</span>
+        <span data-valor="4.5">☆</span>
+        <span data-valor="5">☆</span>
+      </div>
+
+      <p class="nota-atual">Nota selecionada: <span id="notaSelecionada">0</span></p>
+
+      <textarea id="comentarioAvaliacao" placeholder="Deixe um comentário (opcional)"></textarea>
+
+      <button class="btn-amarelo" onclick="enviarAvaliacao()">Enviar Avaliação</button>
+    </div>
+  </div>
+</section>
+
+  <!-- CONTATO / CUPOM / FORMULÁRIOS / MAPA -->
+  <section id="contato" class="contato">
+    <div class="container">
+      <h2>Contato</h2>
+
+      <!-- Cupom 10% OFF -->
+      <div class="cupom-box">
+        <h3>🎁 Ganhe um cupom de 10% OFF!</h3>
+        <p>
+          Pedidos feitos pelo site ganham um cupom de 10% de desconto.
+          Válido apenas para o primeiro pedido por CPF e não acumulativo com outras promoções.
+        </p>
+
+        <form id="form-cupom">
+          <input type="text" name="nomeCupom" placeholder="Seu nome" required />
+          <input type="text" name="cpfCupom" placeholder="CPF" required />
+          <input type="email" name="emailCupom" placeholder="E-mail" required />
+          <input type="tel" name="whatsCupom" placeholder="WhatsApp" required />
+          <button type="submit" class="btn-vermelho">Gerar Cupom</button>
+        </form>
+
+        <p id="cupom-msg" class="mensagem-sucesso" aria-live="polite"></p>
+      </div>
+
+      <!-- Sugestões / Opiniões / Reclamações -->
+      <div class="contato-form">
+        <p class="contato-info">
+          Os campos abaixo são destinados a sugestões, opiniões ou reclamações
+          sobre o atendimento, a entrega ou os produtos da Pizzaria da Nona.
+        </p>
+
+        <form id="form-pedido">
+          <input type="text" name="nome" placeholder="Nome" required />
+          <input type="tel" name="telefone" placeholder="Telefone" required />
+          <textarea name="mensagem" rows="4" placeholder="Mensagem" required></textarea>
+          <button type="submit" class="btn-vermelho">Enviar Pedido</button>
+        </form>
+
+        <p id="pedido-msg" class="mensagem-sucesso" aria-live="polite"></p>
+      </div>
+
+      <!-- Mapa -->
+      <div class="mapa">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3454.1523910986404!2d-51.230000!3d-30.034600!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x951977fdc5c5e2ff%3A0x0000000000000000!2sPorto%20Alegre%20-%20RS!5e0!3m2!1spt-BR%2sbr!4v1700000000000"
+          width="100%"
+          height="350"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container rodape-grid">
+      <p><strong>Horário de funcionamento</strong><br>Ter–Sáb: 18h às 23h | Dom: 18h às 22h</p>
+      <p><strong>Endereço</strong><br>Rua das Oliveiras, 123 – Sua Cidade, RS</p>
+      <p><strong>Redes sociais</strong><br>@pizzariadanonna</p>
+    </div>
+    <p class="creditos">Desenvolvido por VIG TEC</p>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE WHATSAPP -->
+  <a
+    href="https://wa.me/5551999999999?text=Olá%2C%20gostaria%20de%20mais%20informações%20sobre%20meu%20pedido."
+    class="whatsapp-btn"
+    target="_blank"
+    aria-label="Fale conosco pelo WhatsApp"
+  >
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- BOTÃO FLUTUANTE DO CARRINHO -->
+  <button class="carrinho-flutuante" onclick="abrirCarrinho()">🛒</button>
+
+  <!-- POPUP DE CONFIGURAÇÃO DE PIZZA -->
+  <div id="popup-config" class="popup-carrinho">
+    <div class="popup-conteudo">
+      <h2 id="configTitulo">Montar Pizza</h2>
+      <p id="configDescricao">Selecione o tamanho, borda e adicionais:</p>
+
+      <label for="configTamanho"><strong>Tamanho:</strong></label>
+      <select id="configTamanho">
+        <option value="P">Pequena (50% do valor)</option>
+        <option value="M" selected>Média (valor normal)</option>
+        <option value="G">Grande (dobro do valor)</option>
+      </select>
+
+      <div class="config-opcoes">
+        <h4>Bordas recheadas (R$ 8,00 cada)</h4>
+        <label><input type="checkbox" class="config-borda" value="Borda de Catupiry" /> Borda de Catupiry</label>
+        <label><input type="checkbox" class="config-borda" value="Borda de Cheddar" /> Borda de Cheddar</label>
+
+        <h4>Adicionais (R$ 8,00 cada)</h4>
+        <label><input type="checkbox" class="config-adicional" value="Extra queijo" /> Extra queijo</label>
+        <label><input type="checkbox" class="config-adicional" value="Bacon" /> Bacon</label>
+        <label><input type="checkbox" class="config-adicional" value="Calabresa extra" /> Calabresa extra</label>
+      </div>
+
+      <p id="configResumo"></p>
+
+      <div class="acoes-carrinho">
+        <button class="btn" onclick="confirmarConfiguracao()">Adicionar ao carrinho</button>
+        <button class="btn-fechar" onclick="fecharConfig()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP DO CARRINHO -->
+  <div id="popup-carrinho" class="popup-carrinho">
+    <div class="popup-conteudo">
+      <h2>🛒 Seu Carrinho</h2>
+
+      <ul id="lista-carrinho"></ul>
+
+      <p class="total">
+        Subtotal: R$ <span id="subtotal">0,00</span><br>
+        Taxa de entrega: R$ <span id="taxa-entrega">0,00</span><br>
+        <strong>Total com 10% OFF: R$ <span id="total">0,00</span></strong>
+      </p>
+
+      <div class="entrega-pagamento">
+        <h3>Entrega</h3>
+        <label>
+          <input type="radio" name="tipoEntrega" value="retirada" checked>
+          Retirar no balcão (Grátis)
+        </label>
+        <label>
+          <input type="radio" name="tipoEntrega" value="entrega">
+          Entrega até 5km (R$ 10,00)
+        </label>
+
+        <h3>Pagamento</h3>
+        <label>
+          <input type="radio" name="tipoPagamento" value="pix" checked>
+          Pix
+        </label>
+        <label>
+          <input type="radio" name="tipoPagamento" value="entrega">
+          Pagar na entrega
+        </label>
+        <p class="pix-info"><strong>Chave Pix:</strong> CNPJ 00.000.000/0000-00 (exemplo)</p>
+      </div>
+
+      <textarea
+        id="observacaoPedido"
+        placeholder="Observações do pedido (ex: sem cebola, bem assada, ponto da massa...)"
+      ></textarea>
+
+      <input type="text" id="nomeCliente" placeholder="Seu nome" />
+      <input type="text" id="cpfCliente" placeholder="Seu CPF" />
+
+      <div class="acoes-carrinho">
+        <button onclick="continuarComprando()" class="btn">Continuar Comprando</button>
+        <button onclick="limparCarrinho()" class="btn-vermelho">Limpar</button>
+        <button onclick="finalizarPedido()" class="btn-amarelo">Finalizar Pedido</button>
+        <button onclick="fecharCarrinho()" class="btn-fechar">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT EXTERNO -->
+  <script src="script.js"></script>
+</body>
+</html>

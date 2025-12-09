@@ -1,0 +1,792 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #b22222;
+  --secondary: #ffd700;
+  --bg: #fff8f0;
+  --text: #333333;
+  --muted: #727272;
+  --white: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* CONTAINER */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+header {
+  background: var(--white);
+  border-bottom: 3px solid var(--primary);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+header h1 {
+  font-size: 1.6rem;
+  color: var(--primary);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+/* BOTÕES */
+.btn,
+.btn-vermelho,
+.btn-amarelo {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.6rem 1.3rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+}
+
+.btn {
+  background: var(--secondary);
+  color: #000;
+}
+
+.btn-amarelo {
+  background: var(--secondary);
+  color: #000;
+}
+
+.btn-vermelho {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.btn:hover,
+.btn-amarelo:hover {
+  filter: brightness(0.9);
+}
+
+.btn-vermelho:hover {
+  filter: brightness(1.05);
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 70vh;
+  background-image: url('img/pizza-margherita.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 600px;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 2rem;
+  border-radius: 20px;
+}
+
+.hero h2 {
+  font-size: 2.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero p {
+  margin-bottom: 1.5rem;
+}
+
+/* SEÇÕES GERAIS */
+section {
+  padding: 3.5rem 0;
+}
+
+section h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--primary);
+}
+
+/* SOBRE */
+.sobre {
+  background: var(--white);
+}
+
+.sobre-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.sobre .texto p + p {
+  margin-top: 1rem;
+}
+
+.sobre .imagem img {
+  border-radius: 20px;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* CARDÁPIO */
+.cardapio {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.cardapio h2 {
+  color: var(--white);
+}
+
+.cardapio-grid {
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pizza-card {
+  background: var(--white);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover nas pizzas */
+.pizza-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.25);
+}
+
+.pizza-card img {
+  height: 140px;
+  object-fit: cover;
+}
+
+.pizza-info {
+  padding: 1rem 1.25rem 1.25rem;
+  color: var(--text);
+  text-align: center;
+}
+
+.pizza-info h3 {
+  margin-bottom: 0.4rem;
+  color: var(--primary);
+}
+
+.pizza-info p {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+/* Preço com brilho */
+.preco {
+  display: inline-block;
+  background: linear-gradient(90deg, #ffd700, #fff2a8, #ffd700);
+  background-size: 200%;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+  animation: brilho 2s infinite linear;
+}
+
+@keyframes brilho {
+  from {
+    background-position: 0%;
+  }
+  to {
+    background-position: 200%;
+  }
+}
+
+/* Botão Pedir */
+.btn-pedir {
+  margin-top: 0.6rem;
+  display: inline-block;
+  background: #25d366;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-pedir:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+/* DEPOIMENTOS */
+.depoimentos {
+  background: #fff3e6;
+}
+
+.depoimentos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.depoimento-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 1.6rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  border-left: 6px solid var(--secondary);
+}
+
+.depoimento-card p {
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.depoimento-card span {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* GALERIA */
+.galeria {
+  background: var(--white);
+}
+
+.galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.galeria-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  padding: 1rem;
+  text-align: center;
+}
+
+.galeria-card img {
+  border-radius: 12px;
+  margin-bottom: 0.8rem;
+}
+
+.galeria-card p {
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+}
+
+.estrelas i {
+  color: #ffd700;
+  margin: 0 1px;
+}
+
+.nota {
+  display: inline-block;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* CONTATO / FORMULÁRIOS */
+.contato {
+  background: var(--white);
+}
+
+.cupom-box,
+.contato-form {
+  background: #fff6d7;
+  border-radius: 18px;
+  padding: 1.8rem 1.5rem;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  margin-bottom: 2rem;
+}
+
+.cupom-box h3 {
+  text-align: center;
+  margin-bottom: 0.75rem;
+  color: var(--primary);
+}
+
+.cupom-box p {
+  text-align: center;
+  margin-bottom: 1.3rem;
+  color: var(--muted);
+}
+
+.contato-form {
+  background: #fff;
+}
+
+.contato-info {
+  margin-bottom: 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Inputs */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.mensagem-sucesso {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: #155724;
+}
+
+/* MAPA */
+.mapa {
+  margin-top: 2rem;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+/* RODAPÉ */
+footer {
+  background: var(--primary);
+  color: var(--white);
+  padding-top: 1.8rem;
+  margin-top: 0;
+}
+
+.rodape-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.creditos {
+  text-align: center;
+  padding: 0.9rem 0 1.1rem;
+  font-size: 0.85rem;
+}
+
+/* BOTÃO FLUTUANTE WHATSAPP */
+.whatsapp-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25d366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1.8rem;
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+.whatsapp-btn:hover {
+  filter: brightness(1.05);
+}
+
+/* BOTÃO FLUTUANTE DO CARRINHO */
+.carrinho-flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 90px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--secondary);
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+}
+
+/* POPUPS (config e carrinho usam o mesmo estilo base) */
+.popup-carrinho {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+}
+
+.popup-conteudo {
+  background: #fff;
+  padding: 1.8rem;
+  border-radius: 18px;
+  width: 90%;
+  max-width: 430px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.popup-conteudo ul {
+  list-style: none;
+  margin: 1rem 0;
+}
+
+.popup-conteudo li {
+  display: flex;
+  justify-content: space-between;
+  background: #fff6d7;
+  margin-bottom: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 8px;
+}
+
+.total {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.entrega-pagamento {
+  margin: 0.8rem 0;
+  font-size: 0.9rem;
+}
+
+.entrega-pagamento h3 {
+  margin-top: 0.6rem;
+  margin-bottom: 0.3rem;
+  color: var(--primary);
+}
+
+.entrega-pagamento label {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.pix-info {
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* Observação do pedido (textarea) */
+#observacaoPedido {
+  margin-top: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Controle de quantidade */
+.qtd-controle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qtd-controle button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  background: #ffd700;
+  color: #000;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.qtd-controle span {
+  min-width: 18px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Botão fechar genérico */
+.btn-fechar {
+  background: #666;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  border: none;
+}
+
+/* Opções de configuração de pizza */
+.config-opcoes {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.config-opcoes h4 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.3rem;
+  color: var(--primary);
+}
+
+.config-opcoes label {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+#configResumo {
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* Ações carrinho / config */
+.acoes-carrinho {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+/* ANIMAÇÃO DE ENTRADA */
+.animar {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animar.ativo {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .cardapio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  nav ul {
+    gap: 0.75rem;
+  }
+
+  .sobre-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 60vh;
+  }
+
+  .hero-content h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 500px) {
+  header h1 {
+    font-size: 1.3rem;
+  }
+
+  .logo-img {
+    width: 42px;
+    height: 42px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+  }
+
+  section {
+    padding: 3rem 0;
+  }
+
+  .cardapio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* AVALIAÇÃO COM ESTRELAS */
+.avaliacao {
+  background: #fff3e6;
+}
+
+.avaliacao-box {
+  background: #fff;
+  border-radius: 18px;
+  padding: 2rem;
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+}
+
+.estrelas-interativas {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  margin: 1rem 0;
+}
+
+.estrelas-interativas span {
+  transition: transform 0.2s ease, color 0.2s ease;
+  color: #ccc;
+}
+
+.estrelas-interativas span.ativa {
+  color: #ffd700;
+  transform: scale(1.2);
+}
+
+.nota-atual {
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+#comentarioAvaliacao {
+  margin-bottom: 1rem;
+}
+
+/* ===== AJUSTE DO POPUP DO CARRINHO ===== */
+#popup-carrinho {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* CONTEÚDO DO POPUP COM ROLAGEM */
+#popup-carrinho .popup-conteudo {
+  width: 95%;
+  max-width: 420px;
+  max-height: 85vh;     /* ✅ LIMITA A ALTURA */
+  overflow-y: auto;    /* ✅ ATIVA A ROLAGEM */
+  background: #fff;
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* LISTA DOS PRODUTOS COM ROLAGEM PRÓPRIA */
+#lista-carrinho {
+  max-height: 200px;   /* ✅ LIMITE SÓ PARA OS ITENS */
+  overflow-y: auto;
+  margin-bottom: 10px;
+  padding-right: 6px;
+}
+
+/* DEIXA A BARRA DE ROLAGEM VISÍVEL E BONITA */
+#lista-carrinho::-webkit-scrollbar {
+  width: 6px;
+}
+
+#lista-carrinho::-webkit-scrollbar-thumb {
+  background: #ffd700;
+  border-radius: 10px;
+}
+
+#lista-carrinho::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
